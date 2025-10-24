@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Tareas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1><span class="icon-task">📋</span> Gestión de Tareas</h1>
+            <p>Organiza y gestiona tus tareas diarias</p>
+        </header>
+        
+        <div class="app-content">
+            <!-- SECCIÓN FORMULARIO -->
+            <section class="form-section card">
+                <h2><span class="icon-add">➕</span> Nueva Tarea</h2>
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label for="title">Título de la Tarea *</label>
+                        <input type="text" id="title" placeholder="Ingresa el título de la tarea">
+                        <span class="error-message" id="titleError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Descripción *</label>
+                        <textarea id="description" placeholder="Describe los detalles de la tarea"></textarea>
+                        <span class="error-message" id="descriptionError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dueDate">Fecha de Vencimiento *</label>
+                        <input type="date" id="dueDate">
+                        <span class="error-message" id="dateError"></span>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">
+                            <span class="icon-save">💾</span> Agregar Tarea
+                        </button>
+                        <button type="button" id="clearForm" class="btn btn-secondary">
+                            <span class="icon-clear">🗑️</span> Limpiar
+                        </button>
+                    </div>
+                </form>
+            </section>
+            
+            <!-- SECCIÓN TAREAS -->
+            <section class="tasks-section">
+                <!-- BÚSQUEDA -->
+                <div class="search-section card">
+                    <h2><span class="icon-search">🔍</span> Buscar Tareas</h2>
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="Buscar tarea por título...">
+                        <button id="searchBtn" class="btn btn-success">
+                            <span class="icon-search">🔍</span> Buscar
+                        </button>
+                        <button id="showAllBtn" class="btn btn-info">
+                            <span class="icon-all">📂</span> Mostrar Todas
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- ÁREA DE MENSAJES -->
+                <div id="messageArea" class="message-area"></div>
+                
+                <!-- TABLA DE TAREAS -->
+                <div class="table-section card">
+                    <h2><span class="icon-list">📝</span> Lista de Tareas</h2>
+                    <div class="table-container">
+                        <table id="tasksTable">
+                            <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Descripción</th>
+                                    <th>Fecha Vencimiento</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tasksTableBody">
+                                <!-- Las tareas se cargarán aquí dinámicamente -->
+                            </tbody>
+                        </table>
+                        <div id="noTasksMessage" class="no-tasks">
+                            <span class="icon-empty">😴</span>
+                            <p>No hay tareas registradas</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
